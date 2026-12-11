@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengala vol. 2 — Exposición Actual | Galería Curada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografías editoriales y monoespaciadas estilo cartel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#E2E3DC',
+                        paperLight: '#EAEBE4',
+                        cardSurface: '#D6D7CE',
+                        ink: '#262523',
+                        inkDark: '#1A1918',
+                        plum: '#7C5867',
+                        warmGray: '#595550',
+                        mutedGray: '#8E8B84',
+                        editorialBorder: '#B8B7AE',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de papel y lienzo crudo */
+        body {
+            background-color: #E2E3DC;
+            color: #262523;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                radial-gradient(rgba(38, 37, 35, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(124, 88, 103, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Capa de grano fino tipo impresión litográfica / papel algodón */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.18'/%3E%3C/svg%3E");
+        }
+
+        /* Efecto suave de tinta aerógrafo para el título Bengala */
+        .airbrush-ink {
+            text-shadow: 0 0 14px rgba(38, 37, 35, 0.28), 0 0 2px rgba(26, 25, 24, 0.45);
+        }
+
+        /* Transiciones limpias estilo galería */
+        .artwork-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+        }
+        .artwork-card:hover {
+            background-color: #EAEBE4;
+        }
+        .artwork-card:hover .artwork-frame {
+            transform: scale(1.015);
+        }
+        .artwork-frame {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Barra de desplazamiento minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E3DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8E8B84;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C5867;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-plum selection:text-paperLight">
+
+    <!-- Textura ambiental de papel -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- 1. HEADER / NAVEGACIÓN SUPERIOR MINIMALISTA -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-editorialBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Izquierda: Identidad de Galería -->
+            <a href="#" class="group flex flex-col">
+                <span class="font-mono text-sm sm:text-base font-bold tracking-[0.22em] text-inkDark uppercase group-hover:text-plum transition-colors">
+                    GALERÍA CURADA
+                </span>
+                <span class="font-mono text-[10px] tracking-[0.18em] text-warmGray uppercase mt-0.5">
+                    HERMOSILLO · SONORA
+                </span>
+            </a>
+
+            <!-- Derecha: Navegación Editorial Desktop -->
+            <nav class="hidden md:flex items-center space-x-8 font-mono text-xs tracking-[0.14em]">
+                <a href="#exposicion" class="relative py-1 text-inkDark font-bold">
+                    EXPOSICIÓN ACTUAL
+                    <span class="absolute bottom-0 left-0 w-full h-[1.5px] bg-plum"></span>
+                </a>
+                <a href="#manifiesto" class="py-1 text-warmGray hover:text-inkDark transition-colors">
+                    MANIFIESTO
+                </a>
+                <a href="#catalogo" class="py-1 text-warmGray hover:text-inkDark transition-colors">
+                    OBRAS &amp; CATÁLOGO
+                </a>
+                <a href="#artistas" class="py-1 text-warmGray hover:text-inkDark transition-colors">
+                    ARTISTAS
+                </a>
+                <a href="#visita" class="py-1 text-warmGray hover:text-inkDark transition-colors">
+                    VISITA
+                </a>
+            </nav>
+
+            <!-- Botón Menú Móvil Minimalista -->
+            <button id="mobileMenuBtn" aria-label="Abrir navegación" class="md:hidden p-2 border border-editorialBorder text-inkDark font-mono text-xs tracking-widest">
+                MENÚ
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-paperLight border-b border-editorialBorder px-6 py-5 space-y-4 font-mono text-xs tracking-[0.15em]">
+            <a href="#exposicion" class="block text-plum font-bold">★ EXPOSICIÓN ACTUAL</a>
+            <a href="#manifiesto" class="block text-ink hover:text-plum">MANIFIESTO</a>
+            <a href="#catalogo" class="block text-ink hover:text-plum">OBRAS &amp; CATÁLOGO</a>
+            <a href="#artistas" class="block text-ink hover:text-plum">ARTISTAS</a>
+            <a href="#visita" class="block text-ink hover:text-plum">VISITA</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO / BANNER DE EXPOSICIÓN ACTUAL (ESTILO DELIMBO) -->
+        <section id="exposicion" class="border-b border-editorialBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+                
+                <!-- Etiqueta superior monoespaciada -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-editorialBorder">
+                    <div class="flex items-center space-x-3 font-mono text-xs tracking-[0.18em] text-plum uppercase">
+                        <span>★</span>
+                        <span>EXPOSICIÓN ACTUAL / FERIA DE ARTE DE SONORA</span>
+                    </div>
+                    <span class="font-mono text-xs tracking-[0.14em] text-warmGray">
+                        EDICIÓN 02 · DIC 2026
+                    </span>
+                </div>
+
+                <!-- Composición dividida asimétrica (2 columnas) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 items-start">
+                    
+                    <!-- Columna Izquierda: Título Monumental + Ficha Curatorial Rápida -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-8">
+                        <div>
+                            <p class="font-mono text-xs tracking-[0.2em] text-warmGray uppercase mb-3">
+                                galería curada presenta
+                            </p>
+                            <h1 class="font-serif text-6xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-inkDark leading-[0.95] airbrush-ink">
+                                Bengala <span class="italic font-light text-plum text-4xl sm:text-5xl align-baseline">vol. 2</span>
+                            </h1>
+                            <p class="mt-6 font-mono text-xs sm:text-sm leading-relaxed tracking-[0.06em] text-ink bg-paperLight/80 border border-editorialBorder p-4">
+                                Viernes 11 de diciembre · 6:00 PM – 12:00 AM<br>
+                                La Cinco, Parque La Ruina, Hermosillo · <span class="underline decoration-plum underline-offset-4">Entrada Libre</span>
+                            </p>
+                        </div>
+
+                        <!-- Tabla de Ficha Curatorial Rápida -->
+                        <div class="border-t border-editorialBorder divide-y divide-editorialBorder font-mono text-xs">
+                            <div class="py-3 flex justify-between gap-4">
+                                <span class="text-warmGray uppercase tracking-wider">Curaduría</span>
+                                <span class="text-inkDark text-right font-medium">Galería Curada</span>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <span class="text-warmGray uppercase tracking-wider">Sede</span>
+                                <span class="text-inkDark text-right">La Cinco, Parque La Ruina</span>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <span class="text-warmGray uppercase tracking-wider">Participación</span>
+                                <span class="text-inkDark text-right">14 Artistas Emergentes · 16 Obras</span>
+                            </div>
+                            <div class="py-3 flex justify-between gap-4">
+                                <span class="text-warmGray uppercase tracking-wider">Recorrido</span>
+                                <span class="text-inkDark text-right">Núcleo Exterior e Interior</span>
+                            </div>
+                        </div>
+
+                        <!-- Botones Minimalistas -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a href="#catalogo" class="inline-flex items-center justify-center px-6 py-4 bg-inkDark text-paperLight font-mono text-xs tracking-[0.16em] uppercase hover:bg-plum transition-colors">
+                                EXPLORAR CATÁLOGO DE OBRAS →
+                            </a>
+                            <button onclick="openGeneralInquiryModal()" class="inline-flex items-center justify-center px-6 py-4 border border-inkDark text-inkDark font-mono text-xs tracking-[0.16em] uppercase hover:bg-cardSurface transition-colors">
+                                CONSULTAR DISPONIBILIDAD
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Póster de la exposición -->
+                    <div class="lg:col-span-6">
+                        <div class="border border-editorialBorder bg-paperLight p-3 sm:p-4">
+                            <img
+                                src="assets/BENGALA_S1.png"
+                                alt="Póster de Bengala vol. 2, ilustrado por Sofía Riveros"
+                                class="block w-full h-auto border border-editorialBorder"
+                            >
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN MANIFIESTO / SINOPSIS CURATORIAL Y NÚCLEOS TEMÁTICOS (ESTILO TEXTO DE SALA DELIMBO) -->
+        <section id="manifiesto" class="border-b border-editorialBorder bg-paperLight/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
+                
+                <!-- Columna asimétrica con amplio aire visual -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs tracking-[0.2em] text-plum uppercase block mb-3">
+                            01 · TEXTO DE SALA
+                        </span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-inkDark font-normal leading-tight">
+                            Sinopsis Curatorial
+                        </h2>
+                        <p class="mt-4 font-mono text-xs text-warmGray leading-relaxed">
+                            Un encuentro abierto con la producción visual contemporánea fuera del cubo blanco tradicional.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-6">
+                        <p class="font-serif text-2xl sm:text-3xl text-inkDark leading-relaxed font-normal">
+                            «Bengala Vol. 2 es un recorrido por propuestas de arte contemporáneo que exploran distintas ideas, imágenes y formas de mirar el presente. Reúne obras de artistas emergentes en La Cinco, dentro de Parque La Ruina, para acercar el arte a nuevos públicos y propiciar encuentros espontáneos con la creación artística.»
+                        </p>
+                        <p class="font-sans text-sm sm:text-base text-warmGray leading-relaxed max-w-3xl">
+                            Concebida como una plataforma viva dentro de la Feria de Arte de Sonora, la exposición articula pintura, gráfica, escultura en acrílico y videoarte en diálogo directo con la arquitectura industrial y el tránsito cotidiano del espacio público.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Bloques Horizontales para los Núcleos Temáticos -->
+                <div class="mt-16 pt-12 border-t border-editorialBorder grid grid-cols-1 md:grid-cols-3 gap-0 md:divide-x divide-editorialBorder">
+                    <!-- Núcleo 01 -->
+                    <article class="pb-8 md:pb-0 md:pr-8 border-b md:border-b-0 border-editorialBorder">
+                        <span class="font-mono text-xs tracking-[0.18em] text-plum block mb-3">
+                            01 / NÚCLEO PRINCIPAL
+                        </span>
+                        <h3 class="font-serif text-2xl text-inkDark mb-3">
+                            Rigor Material y Apertura
+                        </h3>
+                        <p class="font-sans text-sm text-warmGray leading-relaxed">
+                            Selección de obras con calidad técnica y material que despiertan curiosidad y diálogo sin atarse a una única tendencia estética, privilegiando la honestidad de cada soporte.
+                        </p>
+                    </article>
+
+                    <!-- Núcleo 02 -->
+                    <article class="py-8 md:py-0 md:px-8 border-b md:border-b-0 border-editorialBorder">
+                        <span class="font-mono text-xs tracking-[0.18em] text-plum block mb-3">
+                            02 / INTERIOR (LA CINCO)
+                        </span>
+                        <h3 class="font-serif text-2xl text-inkDark mb-3">
+                            Intimidad sin Protocolos
+                        </h3>
+                        <p class="font-sans text-sm text-warmGray leading-relaxed">
+                            Experiencia cercana y directa con la obra, sin protocolos rígidos, permitiendo apreciar materiales, empastes, texturas y decisiones formales a corta distancia.
+                        </p>
+                    </article>
+
+                    <!-- Núcleo 03 -->
+                    <article class="pt-8 md:pt-0 md:pl-8">
+                        <span class="font-mono text-xs tracking-[0.18em] text-plum block mb-3">
+                            03 / EXTERIOR (PARQUE LA RUINA)
+                        </span>
+                        <h3 class="font-serif text-2xl text-inkDark mb-3">
+                            Descubrimiento Espontáneo
+                        </h3>
+                        <p class="font-sans text-sm text-warmGray leading-relaxed">
+                            Extensión hacia el entorno abierto del parque mediante señalización editorial y piezas que dialogan con la luz nocturna e invitan al encuentro casual.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN CATÁLOGO DE OBRAS / CÉDULAS DIGITALES -->
+        <section id="catalogo" class="border-b border-editorialBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
+                
+                <!-- Cabecera de Catálogo y Filtros por Sala -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-editorialBorder">
+                    <div>
+                        <span class="font-mono text-xs tracking-[0.2em] text-plum uppercase block mb-3">
+                            02 · ARCHIVO DE EXPOSICIÓN
+                        </span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-inkDark font-normal">
+                            Catálogo de Obras &amp; Cédulas
+                        </h2>
+                        <p class="mt-2 font-sans text-sm text-warmGray">
+                            Seleccione cualquier pieza para desplegar su ficha museográfica completa y consultar disponibilidad.
+                        </p>
+                    </div>
+
+                    <!-- Botones de Filtro por Sala -->
+                    <div id="filterBar" class="flex flex-wrap gap-2 font-mono text-xs tracking-[0.12em]" role="tablist" aria-label="Filtrar obras por sala">
+                        <button data-filter="TODAS" class="filter-btn active px-4 py-2.5 border border-inkDark bg-inkDark text-paperLight transition-colors">
+                            TODAS (16)
+                        </button>
+                        <button data-filter="Exterior" class="filter-btn px-4 py-2.5 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors">
+                            EXTERIOR (6)
+                        </button>
+                        <button data-filter="Interior" class="filter-btn px-4 py-2.5 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors">
+                            INTERIOR (9)
+                        </button>
+                        <button data-filter="Por definir" class="filter-btn px-4 py-2.5 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors">
+                            POR DEFINIR (1)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Editorial de Obras -->
+                <div id="artworksGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. SECCIÓN ARTISTAS PARTICIPANTES & SEMBLANZAS DESTACADAS -->
+        <section id="artistas" class="border-b border-editorialBorder bg-paperLight/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Columna Izquierda: Listado Tipográfico de los 14 Artistas -->
+                    <div class="lg:col-span-6">
+                        <span class="font-mono text-xs tracking-[0.2em] text-plum uppercase block mb-3">
+                            03 · NÓMINA CURATORIAL
+                        </span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-inkDark font-normal mb-8">
+                            Artistas Participantes
+                        </h2>
+
+                        <ul id="artistsList" class="border-t border-editorialBorder divide-y divide-editorialBorder">
+                            <!-- Listado generado dinámicamente -->
+                        </ul>
+                    </div>
+
+                    <!-- Columna Derecha: Semblanzas Destacadas (Pestañas interactivas) -->
+                    <div class="lg:col-span-6">
+                        <div class="border border-editorialBorder bg-cardSurface/60 p-6 sm:p-10 sticky top-28">
+                            <div class="flex items-center justify-between border-b border-editorialBorder pb-4 mb-6">
+                                <span class="font-mono text-xs tracking-[0.18em] text-plum uppercase">
+                                    SEMBLANZAS DESTACADAS
+                                </span>
+                                <span class="font-mono text-[11px] text-warmGray">
+                                    ARCHIVO BIOGRÁFICO
+                                </span>
+                            </div>
+
+                            <!-- Selector de Semblanza -->
+                            <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs">
+                                <button id="bioTabCarolina" onclick="selectBio('carolina')" class="px-4 py-2 border border-inkDark bg-inkDark text-paperLight transition-colors">
+                                    CAROLINA VILLANUEVA LUCERO
+                                </button>
+                                <button id="bioTabMarian" onclick="selectBio('marian')" class="px-4 py-2 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors">
+                                    MARIAN MATUZ SCOTT
+                                </button>
+                            </div>
+
+                            <!-- Contenido de Semblanza -->
+                            <div id="bioContent" class="space-y-4">
+                                <!-- Se actualiza vía JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. SECCIÓN VISITA & FOOTER EDITORIAL -->
+        <footer id="visita" class="bg-paper">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-editorialBorder">
+                    <!-- Bloque 1: Identidad -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="font-mono text-base font-bold tracking-[0.22em] text-inkDark uppercase">
+                            GALERÍA CURADA
+                        </div>
+                        <p class="font-serif text-2xl text-inkDark leading-snug">
+                            Bengala vol. 2 · Exposición de Arte Contemporáneo Emergente
+                        </p>
+                        <p class="font-mono text-xs text-warmGray tracking-wider uppercase">
+                            En el marco de la Feria de Arte de Sonora
+                        </p>
+                    </div>
+
+                    <!-- Bloque 2: Coordenadas de Visita -->
+                    <div class="md:col-span-4 space-y-3 font-mono text-xs">
+                        <div class="text-plum tracking-[0.18em] uppercase font-bold">
+                            COORDENADAS DE VISITA
+                        </div>
+                        <p class="text-inkDark">Viernes 11 de diciembre de 2026</p>
+                        <p class="text-inkDark">Horario: 6:00 PM a 12:00 AM</p>
+                        <p class="text-warmGray">Sede: La Cinco, Parque La Ruina<br>Hermosillo, Sonora, México</p>
+                        <p class="pt-1 text-plum font-bold uppercase tracking-widest">★ Entrada Libre</p>
+                    </div>
+
+                    <!-- Bloque 3: Contacto Directo -->
+                    <div class="md:col-span-3 space-y-4 font-mono text-xs">
+                        <div class="text-plum tracking-[0.18em] uppercase font-bold">
+                            ADQUISICIONES &amp; PRENSA
+                        </div>
+                        <p class="text-warmGray leading-relaxed">
+                            Para solicitudes de dossier completo, reservas de obra o visitas guiadas durante el evento:
+                        </p>
+                        <button onclick="openGeneralInquiryModal()" class="w-full py-3 px-4 border border-inkDark text-inkDark hover:bg-inkDark hover:text-paperLight transition-colors uppercase tracking-[0.14em]">
+                            SOLICITAR DOSSIER →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Créditos de Aliados y Colaboradores del Cartel -->
+                <div class="pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div class="font-mono text-[11px] tracking-[0.2em] text-warmGray uppercase flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span class="text-inkDark font-bold">COLABORADORES:</span>
+                        <span>GALERÍA CURADA</span>
+                        <span class="text-plum">·</span>
+                        <span>LOOPE CAFÉ</span>
+                        <span class="text-plum">·</span>
+                        <span>PICASSO ARTE &amp; PAPELERÍA</span>
+                        <span class="text-plum">·</span>
+                        <span>NÓMADA</span>
+                        <span class="text-plum">·</span>
+                        <span>LA CINCO</span>
+                    </div>
+
+                    <div class="font-mono text-[11px] text-mutedGray">
+                        © 2026 GALERÍA CURADA · HERMOSILLO
+                    </div>
+                </div>
+
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODAL DE CÉDULA MUSEOGRÁFICA & ADQUISICIÓN -->
+    <div id="artworkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-inkDark/70 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="relative w-full max-w-4xl bg-paper border border-editorialBorder shadow-2xl my-auto overflow-hidden">
+            
+            <!-- Barra superior del modal -->
+            <div class="flex items-center justify-between px-6 py-4 bg-cardSurface border-b border-editorialBorder font-mono text-xs">
+                <span id="modalCatalogCode" class="tracking-[0.18em] text-plum font-bold uppercase">CÉDULA NO. 01</span>
+                <button onclick="closeArtworkModal()" class="px-3 py-1 border border-inkDark text-inkDark hover:bg-inkDark hover:text-paperLight transition-colors tracking-widest uppercase">
+                    CERRAR [ESC]
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <!-- Visualización de la obra en el modal -->
+                <div class="md:col-span-6 bg-paperLight p-6 sm:p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-editorialBorder">
+                    <div id="modalArtworkVisual" class="w-full max-w-sm aspect-[4/5] border border-editorialBorder bg-paper p-3 shadow-inner">
+                        <!-- SVG de obra insertado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Ficha Técnica + Formulario de Consulta -->
+                <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <p id="modalArtist" class="font-mono text-xs tracking-[0.16em] text-plum uppercase mb-1">
+                            Artista
+                        </p>
+                        <h3 id="modalTitle" class="font-serif text-3xl text-inkDark italic leading-tight">
+                            Título de la Obra
+                        </h3>
+
+                        <!-- Tabla técnica -->
+                        <dl class="mt-5 border-t border-editorialBorder divide-y divide-editorialBorder font-mono text-xs">
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-warmGray">AÑO</dt>
+                                <dd id="modalYear" class="text-inkDark text-right">2026</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-warmGray">TÉCNICA</dt>
+                                <dd id="modalTechnique" class="text-inkDark text-right">Técnica</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-warmGray">MEDIDAS</dt>
+                                <dd id="modalDimensions" class="text-inkDark text-right">Dimensiones</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-warmGray">UBICACIÓN</dt>
+                                <dd id="modalRoom" class="text-inkDark text-right">Sala</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-warmGray">VALOR / ESTADO</dt>
+                                <dd id="modalPrice" class="text-plum font-bold text-right">$0 MXN</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Formulario Funcional de Consulta / Reserva -->
+                    <div class="pt-4 border-t border-editorialBorder">
+                        <p class="font-mono text-[11px] tracking-[0.14em] text-inkDark uppercase mb-3">
+                            CONSULTAR DISPONIBILIDAD O RESERVAR PIEZA
+                        </p>
+                        
+                        <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-3">
+                            <input type="hidden" id="inquiryArtworkField" name="artwork">
+                            <div>
+                                <label for="visitorName" class="sr-only">Nombre completo</label>
+                                <input type="text" id="visitorName" required placeholder="Nombre completo *" class="w-full px-3.5 py-2.5 bg-paperLight border border-editorialBorder font-mono text-xs text-inkDark placeholder:text-mutedGray focus:outline-none focus:border-plum">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="visitorContact" class="sr-only">Correo o teléfono</label>
+                                    <input type="text" id="visitorContact" required placeholder="Correo o WhatsApp *" class="w-full px-3.5 py-2.5 bg-paperLight border border-editorialBorder font-mono text-xs text-inkDark placeholder:text-mutedGray focus:outline-none focus:border-plum">
+                                </div>
+                                <div>
+                                    <label for="inquiryType" class="sr-only">Tipo de consulta</label>
+                                    <select id="inquiryType" class="w-full px-3 py-2.5 bg-paperLight border border-editorialBorder font-mono text-xs text-inkDark focus:outline-none focus:border-plum">
+                                        <option value="Adquisición / Reserva">Adquisición / Reserva</option>
+                                        <option value="Solicitar fotografía HD">Solicitar fotografía HD</option>
+                                        <option value="Cita en sala">Cita en sala (La Cinco)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-inkDark text-paperLight font-mono text-xs tracking-[0.16em] uppercase hover:bg-plum transition-colors">
+                                ENVIAR CONSULTA A GALERÍA CURADA →
+                            </button>
+                        </form>
+
+                        <!-- Confirmación Visual Instantánea -->
+                        <div id="inquiryConfirmation" class="hidden p-4 bg-cardSurface border border-plum font-mono text-xs space-y-2">
+                            <p class="text-plum font-bold uppercase tracking-wider">★ SOLICITUD REGISTRADA</p>
+                            <p id="confirmationText" class="text-inkDark leading-relaxed"></p>
+                            <button type="button" onclick="resetInquiryForm()" class="underline text-warmGray hover:text-inkDark pt-1">
+                                Realizar otra consulta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos curatorial completa de las 16 obras de Bengala vol. 2
+        const artworksData = [
+            {
+                id: 1,
+                artist: "Germán Francisco Duarte",
+                title: "Perro encañonado",
+                year: "2026",
+                technique: "Acrílico sobre MDF",
+                dimensions: "20 x 24 cm",
+                price: "$350 MXN",
+                room: "Exterior",
+                visualSeed: "mdf-sharp"
+            },
+            {
+                id: 2,
+                artist: "Marlene García",
+                title: "Sin título (Dibujito)",
+                year: "2026",
+                technique: "Técnica mixta",
+                dimensions: "10 x 15 cm",
+                price: "Consultar",
+                room: "Exterior",
+                visualSeed: "sketch-intimate"
+            },
+            {
+                id: 3,
+                artist: "Fernanda Romero Navarro",
+                title: "Estás Siempre Conmigo",
+                year: "2025",
+                technique: "Mixto sobre tela",
+                dimensions: "60 x 60 cm",
+                price: "Consultar",
+                room: "Exterior",
+                visualSeed: "square-aura"
+            },
+            {
+                id: 4,
+                artist: "Christian Mauricio Bautista",
+                title: "Pintura Amarilla",
+                year: "2026",
+                technique: "Pintura",
+                dimensions: "40 x 30 cm",
+                price: "Consultar",
+                room: "Exterior",
+                visualSeed: "ochre-field"
+            },
+            {
+                id: 5,
+                artist: "Carolina Villanueva Lucero",
+                title: "Oasis",
+                year: "2026",
+                technique: "Videoarte (Proyectado en pantalla)",
+                dimensions: "Dimensiones variables",
+                price: "Consultar",
+                room: "Exterior",
+                visualSeed: "video-scan"
+            },
+            {
+                id: 6,
+                artist: "Fernanda Mendívil",
+                title: "Conexiones humanas",
+                year: "2025",
+                technique: "Acrílico sobre lienzo",
+                dimensions: "90 x 80 cm",
+                price: "$4,000 MXN",
+                room: "Exterior",
+                visualSeed: "network-nodes"
+            },
+            {
+                id: 7,
+                artist: "Karen Robnú",
+                title: "Farmeando el sueño de hoy, no sé mañana",
+                year: "2026",
+                technique: "Óleo sobre madera cubierta con tela",
+                dimensions: "40 x 60 cm",
+                price: "$7,500 MXN",
+                room: "Interior",
+                visualSeed: "oil-strata"
+            },
+            {
+                id: 8,
+                artist: "Lynda Cons",
+                title: "Peppo",
+                year: "2024",
+                technique: "Acrílico y óleo sobre cartón con tela",
+                dimensions: "Dimensiones por confirmar",
+                price: "Consultar",
+                room: "Interior",
+                visualSeed: "portrait-block"
+            },
+            {
+                id: 9,
+                artist: "Marian Matuz Scott",
+                title: "Por conocer la ternura",
+                year: "2025",
+                technique: "Óleo y óleo pastel sobre cartón entelado",
+                dimensions: "24 x 30 cm",
+                price: "Consultar",
+                room: "Interior",
+                visualSeed: "pastel-soft"
+            },
+            {
+                id: 10,
+                artist: "Marian Matuz Scott",
+                title: "Estudio de luz",
+                year: "2025",
+                technique: "Acrílico",
+                dimensions: "24 x 30 cm",
+                price: "$1,800 MXN",
+                room: "Interior",
+                visualSeed: "light-beam"
+            },
+            {
+                id: 11,
+                artist: "Sofía Riveros",
+                title: "Calles y casitas",
+                year: "2026",
+                technique: "Técnica mixta",
+                dimensions: "30 x 40 cm",
+                price: "$800 MXN",
+                room: "Interior",
+                visualSeed: "urban-line"
+            },
+            {
+                id: 12,
+                artist: "Luis Diego",
+                title: "Academo, Acteón, Androclo y Androgeo hijx de Minos y Pasifae, jardín del corazón seco",
+                year: "2025",
+                technique: "Placa de acrílico cortada con láser",
+                dimensions: "20.5 x 31.2 cm",
+                price: "$4,567 MXN",
+                room: "Interior",
+                visualSeed: "laser-etch"
+            },
+            {
+                id: 13,
+                artist: "M. Saúl Valenzuela Treviño",
+                title: "Se rompió todo menos la piñata",
+                year: "2023",
+                technique: "Linografía",
+                dimensions: "40 x 50 cm",
+                price: "$500 MXN",
+                room: "Interior",
+                visualSeed: "linocut-relief"
+            },
+            {
+                id: 14,
+                artist: "Carolina Villanueva Lucero",
+                title: "Speed road",
+                year: "2026",
+                technique: "Óleo sobre tela",
+                dimensions: "30 x 30 cm",
+                price: "$5,500 MXN",
+                room: "Interior",
+                visualSeed: "road-motion"
+            },
+            {
+                id: 15,
+                artist: "Carolina Villanueva Lucero",
+                title: "Silver linning",
+                year: "2026",
+                technique: "Óleo sobre tela",
+                dimensions: "35 x 30 cm",
+                price: "$6,000 MXN",
+                room: "Interior",
+                visualSeed: "silver-horizon"
+            },
+            {
+                id: 16,
+                artist: "Karen Robles",
+                title: "Las spring breakers de mi colonia",
+                year: "2026",
+                technique: "Óleo sobre lienzo",
+                dimensions: "20 x 40 cm",
+                price: "$3,800 MXN",
+                room: "Por definir",
+                visualSeed: "vertical-group"
+            }
+        ];
+
+        // Nómina de los 14 artistas participantes
+        const artistsDirectory = [
+            { name: "Carolina Villanueva Lucero", count: "3 obras", hasBio: true, bioKey: "carolina" },
+            { name: "Christian Mauricio Bautista", count: "1 obra", hasBio: false },
+            { name: "Fernanda Mendívil", count: "1 obra", hasBio: false },
+            { name: "Fernanda Romero", count: "1 obra", hasBio: false },
+            { name: "Germán Duarte Moroyoqui", count: "1 obra", hasBio: false },
+            { name: "Gibrán Tadeo López", count: "Participación especial", hasBio: false },
+            { name: "Karen Robnú", count: "2 obras", hasBio: false },
+            { name: "Luis Diego", count: "1 obra", hasBio: false },
+            { name: "Lynda Cons", count: "1 obra", hasBio: false },
+            { name: "Marian Matuz Scott", count: "2 obras", hasBio: true, bioKey: "marian" },
+            { name: "Marlene García", count: "1 obra", hasBio: false },
+            { name: "Osman Valdez", count: "Participación especial", hasBio: false },
+            { name: "Saúl Valenzuela", count: "1 obra", hasBio: false },
+            { name: "Sofía Riveros", count: "1 obra + Ilustración cartel", hasBio: false }
+        ];
+
+        // Semblanzas destacadas del documento curatorial
+        const biographies = {
+            carolina: {
+                name: "Carolina Villanueva Lucero",
+                discipline: "Pintura · Óleo y Videoarte",
+                worksInShow: "Oasis (2026), Speed road (2026), Silver linning (2026)",
+                text: "Artista visual cuya práctica transita entre la pintura al óleo y el videoarte. En Bengala vol. 2 presenta piezas que abordan la velocidad del tránsito contemporáneo, los destellos lumínicos en el paisaje cotidiano y la proyección audiovisual como extensión atmosférica del espacio exterior."
+            },
+            marian: {
+                name: "Marian Matuz Scott",
+                discipline: "Pintura · Óleo, Pastel y Acrílico",
+                worksInShow: "Por conocer la ternura (2025), Estudio de luz (2025)",
+                text: "Su obra explora la sensibilidad matérica del color, la incidencia de la luz sobre superficies enteladas y la dimensión afectiva de lo íntimo. A través del diálogo entre óleo pastel y acrílico, construye atmósferas silenciosas que invitan a una observación pausada en el núcleo interior de La Cinco."
+            }
+        };
+
+        // Generador de composiciones visuales SVG únicas en la paleta del póster (#7C5867, #262523, #D6D7CE, ocre/grafito apagado)
+        function generateArtworkSVG(art) {
+            const code = String(art.id).padStart(2, '0');
+            switch (art.visualSeed) {
+                case "mdf-sharp":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#D6D7CE]">
+                        <rect x="18" y="18" width="204" height="264" fill="none" stroke="#262523" stroke-width="1"/>
+                        <polygon points="45,215 118,68 195,215" fill="#7C5867" fill-opacity="0.78"/>
+                        <polygon points="82,215 142,102 204,215" fill="#262523" fill-opacity="0.82"/>
+                        <line x1="30" y1="138" x2="210" y2="138" stroke="#EAEBE4" stroke-width="2"/>
+                        <circle cx="164" cy="76" r="14" fill="none" stroke="#262523" stroke-width="1.5"/>
+                    </svg>`;
+                case "sketch-intimate":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#EAEBE4]">
+                        <rect x="48" y="65" width="144" height="170" fill="#E2E3DC" stroke="#8E8B84" stroke-width="1"/>
+                        <path d="M 68,185 Q 112,95 168,175 T 175,120" fill="none" stroke="#7C5867" stroke-width="1.5"/>
+                        <path d="M 74,142 C 95,125 135,195 162,148" fill="none" stroke="#262523" stroke-width="1.2"/>
+                        <circle cx="105" cy="118" r="4" fill="#7C5867"/>
+                    </svg>`;
+                case "square-aura":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#D6D7CE]">
+                        <rect x="30" y="60" width="180" height="180" fill="#E2E3DC" stroke="#262523" stroke-width="1"/>
+                        <circle cx="120" cy="150" r="64" fill="#7C5867" fill-opacity="0.32"/>
+                        <circle cx="120" cy="150" r="42" fill="#7C5867" fill-opacity="0.55"/>
+                        <circle cx="120" cy="150" r="18" fill="#262523" fill-opacity="0.85"/>
+                    </svg>`;
+                case "ochre-field":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#C8BA89]">
+                        <rect x="16" y="16" width="208" height="268" fill="#D4C796" stroke="#595550" stroke-width="1"/>
+                        <rect x="34" y="42" width="172" height="145" fill="#BFA96A" fill-opacity="0.7"/>
+                        <line x1="34" y1="187" x2="206" y2="187" stroke="#262523" stroke-width="1.5"/>
+                        <rect x="34" y="200" width="84" height="58" fill="#7C5867" fill-opacity="0.45"/>
+                    </svg>`;
+                case "video-scan":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#1A1918]">
+                        <rect x="22" y="48" width="196" height="204" fill="#262523" stroke="#8E8B84" stroke-width="1"/>
+                        <line x1="22" y1="88" x2="218" y2="88" stroke="#7C5867" stroke-width="1" stroke-opacity="0.6"/>
+                        <line x1="22" y1="128" x2="218" y2="128" stroke="#E2E3DC" stroke-width="0.8" stroke-opacity="0.3"/>
+                        <line x1="22" y1="168" x2="218" y2="168" stroke="#7C5867" stroke-width="1.4" stroke-opacity="0.8"/>
+                        <line x1="22" y1="208" x2="218" y2="208" stroke="#E2E3DC" stroke-width="0.8" stroke-opacity="0.3"/>
+                        <polygon points="106,132 106,168 140,150" fill="none" stroke="#EAEBE4" stroke-width="1.5"/>
+                    </svg>`;
+                case "network-nodes":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#E2E3DC]">
+                        <line x1="55" y1="75" x2="175" y2="115" stroke="#7C5867" stroke-width="1.3"/>
+                        <line x1="175" y1="115" x2="90" y2="210" stroke="#262523" stroke-width="1.3"/>
+                        <line x1="55" y1="75" x2="90" y2="210" stroke="#8E8B84" stroke-width="1"/>
+                        <line x1="90" y1="210" x2="188" y2="232" stroke="#7C5867" stroke-width="1.3"/>
+                        <circle cx="55" cy="75" r="16" fill="#7C5867" fill-opacity="0.85"/>
+                        <circle cx="175" cy="115" r="22" fill="#262523" fill-opacity="0.85"/>
+                        <circle cx="90" cy="210" r="19" fill="#D6D7CE" stroke="#262523" stroke-width="1.5"/>
+                        <circle cx="188" cy="232" r="11" fill="#7C5867"/>
+                    </svg>`;
+                case "oil-strata":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#D6D7CE]">
+                        <path d="M 20,90 Q 120,60 220,95 L 220,280 L 20,280 Z" fill="#7C5867" fill-opacity="0.72"/>
+                        <path d="M 20,145 Q 115,175 220,135 L 220,280 L 20,280 Z" fill="#595550" fill-opacity="0.75"/>
+                        <path d="M 20,205 Q 130,180 220,215 L 220,280 L 20,280 Z" fill="#262523" fill-opacity="0.88"/>
+                        <circle cx="158" cy="54" r="16" fill="#EAEBE4" stroke="#7C5867" stroke-width="1.2"/>
+                    </svg>`;
+                case "portrait-block":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#EAEBE4]">
+                        <rect x="44" y="42" width="152" height="216" fill="#D6D7CE" stroke="#595550" stroke-width="1"/>
+                        <ellipse cx="120" cy="132" rx="44" ry="56" fill="#7C5867" fill-opacity="0.78"/>
+                        <path d="M 64,258 C 64,205 176,205 176,258" fill="#262523" fill-opacity="0.88"/>
+                        <line x1="98" y1="124" x2="112" y2="124" stroke="#EAEBE4" stroke-width="2"/>
+                        <line x1="128" y1="124" x2="142" y2="124" stroke="#EAEBE4" stroke-width="2"/>
+                    </svg>`;
+                case "pastel-soft":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#E2E3DC]">
+                        <circle cx="105" cy="135" r="58" fill="#7C5867" fill-opacity="0.38"/>
+                        <circle cx="142" cy="168" r="52" fill="#B8A9AD" fill-opacity="0.55"/>
+                        <path d="M 55,215 Q 120,175 185,215" fill="none" stroke="#262523" stroke-width="1.2"/>
+                    </svg>`;
+                case "light-beam":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#262523]">
+                        <polygon points="45,25 115,25 205,275 85,275" fill="#EAEBE4" fill-opacity="0.88"/>
+                        <polygon points="85,25 135,25 215,275 155,275" fill="#7C5867" fill-opacity="0.55"/>
+                        <line x1="25" y1="220" x2="215" y2="220" stroke="#8E8B84" stroke-width="1"/>
+                    </svg>`;
+                case "urban-line":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#E2E3DC]">
+                        <rect x="32" y="95" width="68" height="125" fill="none" stroke="#7C5867" stroke-width="1.4"/>
+                        <polygon points="28,95 66,62 104,95" fill="none" stroke="#7C5867" stroke-width="1.4"/>
+                        <rect x="118" y="122" width="88" height="98" fill="none" stroke="#262523" stroke-width="1.3"/>
+                        <line x1="18" y1="220" x2="222" y2="220" stroke="#262523" stroke-width="1.5"/>
+                        <line x1="18" y1="248" x2="222" y2="265" stroke="#7C5867" stroke-width="1"/>
+                    </svg>`;
+                case "laser-etch":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#EAEBE4]">
+                        <rect x="34" y="34" width="172" height="232" fill="#D6D7CE" fill-opacity="0.45" stroke="#262523" stroke-width="1.2"/>
+                        <rect x="44" y="44" width="152" height="212" fill="none" stroke="#7C5867" stroke-width="0.9"/>
+                        <circle cx="120" cy="150" r="56" fill="none" stroke="#262523" stroke-width="1"/>
+                        <polygon points="120,82 178,184 62,184" fill="none" stroke="#7C5867" stroke-width="1.1"/>
+                        <line x1="120" y1="44" x2="120" y2="256" stroke="#8E8B84" stroke-width="0.8"/>
+                    </svg>`;
+                case "linocut-relief":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#1A1918]">
+                        <polygon points="120,42 156,112 195,98 168,165 188,238 120,202 52,238 72,165 45,98 84,112" fill="#EAEBE4"/>
+                        <line x1="120" y1="20" x2="120" y2="42" stroke="#EAEBE4" stroke-width="2"/>
+                        <circle cx="120" cy="148" r="22" fill="#1A1918"/>
+                        <path d="M 35,264 L 85,252 L 130,268 L 205,250" fill="none" stroke="#7C5867" stroke-width="2.5"/>
+                    </svg>`;
+                case "road-motion":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#D6D7CE]">
+                        <polygon points="105,60 135,60 220,280 20,280" fill="#262523" fill-opacity="0.88"/>
+                        <line x1="120" y1="60" x2="120" y2="280" stroke="#EAEBE4" stroke-width="2" stroke-dasharray="14 10"/>
+                        <rect x="20" y="20" width="200" height="40" fill="#7C5867" fill-opacity="0.45"/>
+                    </svg>`;
+                case "silver-horizon":
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#D6D7CE]">
+                        <rect x="20" y="20" width="200" height="145" fill="#8E8B84" fill-opacity="0.45"/>
+                        <line x1="20" y1="165" x2="220" y2="165" stroke="#EAEBE4" stroke-width="3"/>
+                        <rect x="20" y="168" width="200" height="112" fill="#595550" fill-opacity="0.75"/>
+                        <ellipse cx="120" cy="165" rx="54" ry="8" fill="#EAEBE4" fill-opacity="0.8"/>
+                    </svg>`;
+                default:
+                    return `<svg viewBox="0 0 240 300" class="w-full h-full bg-[#E2E3DC]">
+                        <rect x="52" y="34" width="136" height="232" fill="#D6D7CE" stroke="#262523" stroke-width="1"/>
+                        <rect x="68" y="68" width="32" height="155" fill="#7C5867" fill-opacity="0.82"/>
+                        <rect x="108" y="88" width="28" height="135" fill="#262523" fill-opacity="0.85"/>
+                        <rect x="144" y="60" width="28" height="163" fill="#595550" fill-opacity="0.78"/>
+                    </svg>`;
+            }
+        }
+
+        // Renderizar tarjetas del catálogo
+        function renderArtworks(filterRoom = "TODAS") {
+            const grid = document.getElementById("artworksGrid");
+            const filtered = filterRoom === "TODAS"
+                ? artworksData
+                : artworksData.filter(item => item.room === filterRoom);
+
+            grid.innerHTML = filtered.map(art => {
+                const code = String(art.id).padStart(2, '0');
+                const roomBadgeStyle = art.room === "Exterior"
+                    ? "border-plum text-plum"
+                    : art.room === "Interior"
+                        ? "border-inkDark text-inkDark"
+                        : "border-mutedGray text-warmGray";
+
+                return `
+                    <article onclick="openArtworkModal(${art.id})" class="artwork-card cursor-pointer border border-editorialBorder bg-paper p-5 flex flex-col justify-between group">
+                        <div>
+                            <!-- Encabezado de Cédula -->
+                            <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.15em] mb-4">
+                                <span class="text-warmGray">CAT. ${code}</span>
+                                <span class="px-2 py-0.5 border ${roomBadgeStyle} uppercase">${art.room}</span>
+                            </div>
+
+                            <!-- Marco de Obra -->
+                            <div class="aspect-[4/5] w-full border border-editorialBorder bg-paperLight p-2.5 overflow-hidden mb-5">
+                                <div class="artwork-frame w-full h-full">
+                                    ${generateArtworkSVG(art)}
+                                </div>
+                            </div>
+
+                            <!-- Datos Museográficos -->
+                            <p class="font-mono text-[11px] tracking-[0.08em] text-plum uppercase">
+                                ${art.artist}
+                            </p>
+                            <h3 class="font-serif text-xl text-inkDark italic leading-snug mt-1 group-hover:text-plum transition-colors">
+                                ${art.title} <span class="not-italic font-mono text-xs text-warmGray">(${art.year})</span>
+                            </h3>
+                            <p class="font-sans text-xs text-warmGray mt-2">
+                                ${art.technique} · ${art.dimensions}
+                            </p>
+                        </div>
+
+                        <!-- Pie de Tarjeta -->
+                        <div class="mt-5 pt-3 border-t border-editorialBorder flex items-center justify-between font-mono text-xs">
+                            <span class="font-bold text-inkDark">${art.price}</span>
+                            <span class="text-[11px] tracking-wider text-warmGray group-hover:text-inkDark transition-colors">
+                                VER CÉDULA →
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Configurar botones de filtro por sala
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("bg-inkDark", "text-paperLight", "border-inkDark");
+                    b.classList.add("bg-paperLight", "text-ink", "border-editorialBorder");
+                });
+                btn.classList.remove("bg-paperLight", "text-ink", "border-editorialBorder");
+                btn.classList.add("bg-inkDark", "text-paperLight", "border-inkDark");
+                renderArtworks(btn.dataset.filter);
+            });
+        });
+
+        // Renderizar listado de los 14 artistas
+        function renderArtistsList() {
+            const list = document.getElementById("artistsList");
+            list.innerHTML = artistsDirectory.map((artist, idx) => {
+                const num = String(idx + 1).padStart(2, '0');
+                const bioAction = artist.hasBio
+                    ? `<button onclick="selectBio('${artist.bioKey}')" class="px-2.5 py-1 border border-plum text-plum font-mono text-[10px] tracking-widest uppercase hover:bg-plum hover:text-paperLight transition-colors">SEMBLANZA</button>`
+                    : `<span class="font-mono text-[11px] text-warmGray">${artist.count}</span>`;
+
+                return `
+                    <li class="py-3.5 flex items-center justify-between gap-4 hover:bg-paperLight/80 px-2 transition-colors">
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-mono text-xs text-mutedGray">${num}</span>
+                            <span class="font-serif text-xl sm:text-2xl text-inkDark">${artist.name}</span>
+                        </div>
+                        <div>${bioAction}</div>
+                    </li>
+                `;
+            }).join("");
+        }
+
+        // Cambiar semblanza destacada
+        function selectBio(key) {
+            const bio = biographies[key];
+            const container = document.getElementById("bioContent");
+            const tabCaro = document.getElementById("bioTabCarolina");
+            const tabMarian = document.getElementById("bioTabMarian");
+
+            if (key === "carolina") {
+                tabCaro.className = "px-4 py-2 border border-inkDark bg-inkDark text-paperLight transition-colors";
+                tabMarian.className = "px-4 py-2 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors";
+            } else {
+                tabMarian.className = "px-4 py-2 border border-inkDark bg-inkDark text-paperLight transition-colors";
+                tabCaro.className = "px-4 py-2 border border-editorialBorder bg-paperLight text-ink hover:border-inkDark transition-colors";
+            }
+
+            container.innerHTML = `
+                <h3 class="font-serif text-3xl text-inkDark">${bio.name}</h3>
+                <p class="font-mono text-xs text-plum tracking-wider uppercase">${bio.discipline}</p>
+                <p class="font-sans text-sm sm:text-base text-ink leading-relaxed pt-2">
+                    ${bio.text}
+                </p>
+                <div class="pt-4 mt-4 border-t border-editorialBorder font-mono text-xs">
+                    <span class="text-warmGray block mb-1">OBRA EN EXPOSICIÓN:</span>
+                    <span class="text-inkDark font-medium">${bio.worksInShow}</span>
+                </div>
+            `;
+        }
+
+        // Abrir Modal de Cédula Museográfica
+        function openArtworkModal(id) {
+            const art = artworksData.find(item => item.id === id);
+            if (!art) return;
+
+            document.getElementById("modalCatalogCode").textContent = `CÉDULA MUSEOGRÁFICA · NO. ${String(art.id).padStart(2, '0')}`;
+            document.getElementById("modalArtist").textContent = art.artist;
+            document.getElementById("modalTitle").textContent = art.title;
+            document.getElementById("modalYear").textContent = art.year;
+            document.getElementById("modalTechnique").textContent = art.technique;
+            document.getElementById("modalDimensions").textContent = art.dimensions;
+            document.getElementById("modalRoom").textContent = `Núcleo ${art.room}`;
+            document.getElementById("modalPrice").textContent = art.price;
+            document.getElementById("modalArtworkVisual").innerHTML = generateArtworkSVG(art);
+            document.getElementById("inquiryArtworkField").value = `${art.title} — ${art.artist}`;
+
+            resetInquiryForm();
+            const modal = document.getElementById("artworkModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        // Abrir Modal en modo Consulta General / Dossier
+        function openGeneralInquiryModal() {
+            openArtworkModal(1);
+            document.getElementById("modalCatalogCode").textContent = "SOLICITUD DE DOSSIER · BENGALA VOL. 2";
+            document.getElementById("inquiryArtworkField").value = "Catálogo General Bengala vol. 2";
+        }
+
+        function closeArtworkModal() {
+            const modal = document.getElementById("artworkModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Manejo de formulario sin alertas invasivas
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("visitorName").value.trim();
+            const contact = document.getElementById("visitorContact").value.trim();
+            const type = document.getElementById("inquiryType").value;
+            const artwork = document.getElementById("inquiryArtworkField").value;
+
+            document.getElementById("inquiryForm").classList.add("hidden");
+            const confirmation = document.getElementById("inquiryConfirmation");
+            confirmation.classList.remove("hidden");
+
+            document.getElementById("confirmationText").textContent =
+                `Gracias, ${name}. Hemos registrado tu solicitud de "${type}" respecto a "${artwork}". El equipo curatorial de Galería Curada responderá a ${contact} a la brevedad.`;
+        }
+
+        function resetInquiryForm() {
+            document.getElementById("inquiryForm").reset();
+            document.getElementById("inquiryForm").classList.remove("hidden");
+            document.getElementById("inquiryConfirmation").classList.add("hidden");
+        }
+
+        // Cerrar modal con tecla Escape o clic fuera
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeArtworkModal();
+        });
+        document.getElementById("artworkModal").addEventListener("click", (e) => {
+            if (e.target.id === "artworkModal") closeArtworkModal();
+        });
+
+        // Menú móvil
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        });
+
+        // Inicialización al cargar
+        window.addEventListener("DOMContentLoaded", () => {
+            renderArtworks("TODAS");
+            renderArtistsList();
+            selectBio("carolina");
+        });
+    </script>
+</body>
+</html>
