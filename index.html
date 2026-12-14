@@ -541,15 +541,21 @@
                                     </select>
                                 </div>
                             </div>
+                            <p class="font-mono text-[10px] leading-relaxed text-warmGray">
+                                Se abrirá WhatsApp con estos datos; revisa el mensaje y pulsa Enviar para completar la solicitud.
+                            </p>
                             <button type="submit" class="w-full py-3 bg-inkDark text-paperLight font-mono text-xs tracking-[0.16em] uppercase hover:bg-plum transition-colors">
-                                ENVIAR CONSULTA A GALERÍA CURADA →
+                                CONTINUAR EN WHATSAPP →
                             </button>
                         </form>
 
-                        <!-- Confirmación Visual Instantánea -->
+                        <!-- Estado de apertura de WhatsApp -->
                         <div id="inquiryConfirmation" class="hidden p-4 bg-cardSurface border border-plum font-mono text-xs space-y-2">
-                            <p class="text-plum font-bold uppercase tracking-wider">★ SOLICITUD REGISTRADA</p>
+                            <p id="confirmationTitle" class="text-plum font-bold uppercase tracking-wider"></p>
                             <p id="confirmationText" class="text-inkDark leading-relaxed"></p>
+                            <a id="whatsappFallbackLink" class="hidden underline text-plum hover:text-inkDark pt-1" target="_blank" rel="noopener noreferrer">
+                                ABRIR WHATSAPP
+                            </a>
                             <button type="button" onclick="resetInquiryForm()" class="underline text-warmGray hover:text-inkDark pt-1">
                                 Realizar otra consulta
                             </button>
@@ -1072,26 +1078,51 @@
             document.body.style.overflow = "";
         }
 
-        // Manejo de formulario sin alertas invasivas
+        // Preparar la solicitud en WhatsApp para que el visitante la revise y envíe.
         function handleInquirySubmit(event) {
             event.preventDefault();
             const name = document.getElementById("visitorName").value.trim();
             const contact = document.getElementById("visitorContact").value.trim();
             const type = document.getElementById("inquiryType").value;
             const artwork = document.getElementById("inquiryArtworkField").value;
+            const message = [
+                "Hola, Galería Curada. Quiero enviar esta solicitud:",
+                `Nombre: ${name}`,
+                `Contacto: ${contact}`,
+                `Tipo de consulta: ${type}`,
+                `Obra: ${artwork}`
+            ].join("\n");
+            const whatsappUrl = `https://wa.me/526622977557?text=${encodeURIComponent(message)}`;
+            const whatsappWindow = window.open(whatsappUrl, "_blank");
 
             document.getElementById("inquiryForm").classList.add("hidden");
             const confirmation = document.getElementById("inquiryConfirmation");
             confirmation.classList.remove("hidden");
 
-            document.getElementById("confirmationText").textContent =
-                `Gracias, ${name}. Hemos registrado tu solicitud de "${type}" respecto a "${artwork}". El equipo curatorial de Galería Curada responderá a ${contact} a la brevedad.`;
+            const confirmationTitle = document.getElementById("confirmationTitle");
+            const confirmationText = document.getElementById("confirmationText");
+            const whatsappFallbackLink = document.getElementById("whatsappFallbackLink");
+            whatsappFallbackLink.href = whatsappUrl;
+
+            if (whatsappWindow) {
+                whatsappWindow.opener = null;
+                confirmationTitle.textContent = "★ MENSAJE PREPARADO EN WHATSAPP";
+                confirmationText.textContent = "Revisa los datos en WhatsApp y pulsa Enviar para completar tu solicitud.";
+                whatsappFallbackLink.classList.add("hidden");
+            } else {
+                confirmationTitle.textContent = "★ WHATSAPP NO SE ABRIÓ";
+                confirmationText.textContent = "Tu solicitud aún no se ha enviado. Usa este enlace para abrir WhatsApp y enviar el mensaje.";
+                whatsappFallbackLink.classList.remove("hidden");
+            }
         }
 
         function resetInquiryForm() {
             document.getElementById("inquiryForm").reset();
             document.getElementById("inquiryForm").classList.remove("hidden");
             document.getElementById("inquiryConfirmation").classList.add("hidden");
+            document.getElementById("confirmationTitle").textContent = "";
+            document.getElementById("confirmationText").textContent = "";
+            document.getElementById("whatsappFallbackLink").classList.add("hidden");
         }
 
         // Cerrar modal con tecla Escape o clic fuera
